@@ -10,6 +10,7 @@ every computer, hashes, and receipts.
 
 - Rules for this code: `CONSTITUTION.md`
 - Where the project is now: `STATE.md`
+- For agents: `AGENTS.md`
 - Licence: Mozilla Public License 2.0 (`LICENSE`)
 
 Built by Devansh Varshney with help from AI tools (Codex, ChatGPT, Claude).
