@@ -11,11 +11,6 @@
 
 pub mod normalize;
 
-// Outside tests nothing reads the COMP table until the next commit.
-#[cfg_attr(
-    not(test),
-    expect(dead_code, reason = "COMP is first used by to_nfc in the next commit")
-)]
 mod tables;
 
 pub use tables::UNICODE_VERSION;
