@@ -9,10 +9,12 @@
 //! Limits:        none yet; each module names its maximum input.
 //! Spec:          CONSTITUTION.md Art. 9; docs/decisions/0001-repository-shape.md.
 
-// Outside tests nothing reads the tables until the next two commits.
+pub mod normalize;
+
+// Outside tests nothing reads the COMP table until the next commit.
 #[cfg_attr(
     not(test),
-    expect(dead_code, reason = "first used by normalize in the next commits")
+    expect(dead_code, reason = "COMP is first used by to_nfc in the next commit")
 )]
 mod tables;
 
