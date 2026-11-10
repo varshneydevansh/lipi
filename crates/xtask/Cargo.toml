@@ -1,0 +1,15 @@
+[package]
+name = "xtask"
+description = "Repository chores written in Rust: table generation"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+
+# This crate is a build tool. Its output is checked in and reviewed, and it
+# is never on a verdict path, so it does not inherit the core's strict lints.
+[lints.rust]
+unsafe_code = "forbid"
