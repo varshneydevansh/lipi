@@ -1,0 +1,12 @@
+# The workspace root. It holds no code of its own: it lists the crates and
+# the settings they all share, so no crate can drift from the others.
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+license = "MPL-2.0"
+repository = "https://github.com/varshneydevansh/lipi"
+rust-version = "1.99"
