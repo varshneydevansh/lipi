@@ -70,7 +70,7 @@ Everything shipped is our own code, except:
 | The Rust and Go compilers; the operating system | unavoidable |
 | Unicode's data files | the source of truth for scripts |
 | Audited cryptography | a home-made hash or signature is a known way to fail |
-| Open model weights, declared with licence and lineage | starting material only |
+| Open model weights, for aKriti's drafter only, declared with licence and lineage | starting material; never used in Shruti or in any checker (ADR-0004) |
 
 ## 6. Reference machines (Art. 23)
 
