@@ -35,3 +35,8 @@ course:
 setup:
     git config core.hooksPath .githooks
     git config commit.template .gitmessage
+
+# Licence, advisory and source checks on every dependency.
+# Needs cargo-deny: `cargo install cargo-deny --locked`.
+audit:
+    cargo deny check
