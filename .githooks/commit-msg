@@ -1,0 +1,36 @@
+#!/bin/sh
+# Checks a commit message against CONSTITUTION.md section 3.
+# Git runs this with the path of the message file as $1.
+# Exit 0 accepts the commit; any other exit code rejects it.
+
+msg_file="$1"
+# Drop comment lines, as git itself will.
+msg=$(grep -v '^#' "$msg_file")
+subject=$(printf '%s\n' "$msg" | sed -n '1p')
+second=$(printf '%s\n' "$msg" | sed -n '2p')
+
+fail() {
+    echo "commit-msg: $1" >&2
+    echo "commit-msg: see .gitmessage for the template" >&2
+    exit 1
+}
+
+types='feat|fix|test|refactor|perf|docs|build|ci|exp|data|chore'
+printf '%s\n' "$subject" | grep -Eq "^($types)(\([a-z0-9-]+\))?!?: .+" \
+    || fail "subject must look like 'type(scope): summary'"
+
+subject_len_chars=$(printf '%s' "$subject" | wc -m | tr -d ' ')
+[ "$subject_len_chars" -le 72 ] \
+    || fail "subject is $subject_len_chars characters; the limit is 72"
+
+[ -z "$second" ] || fail "the second line must be blank"
+
+for key in 'Why:' 'What:' 'Verify:' 'Lesson:' 'Changelog:'; do
+    printf '%s\n' "$msg" | grep -q "^$key" || fail "missing required line '$key'"
+done
+
+printf '%s\n' "$msg" \
+    | grep -Eq '^Changelog: (added|changed|fixed|removed|security|skip)$' \
+    || fail "Changelog must be one of: added changed fixed removed security skip"
+
+exit 0

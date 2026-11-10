@@ -30,3 +30,8 @@ wasm:
 # Print the course: one line per commit with its lesson.
 course:
     @git log --reverse --format='%h %s%n    %(trailers:key=Lesson,valueonly)'
+
+# Run once after cloning: use this repository's commit template and hook.
+setup:
+    git config core.hooksPath .githooks
+    git config commit.template .gitmessage
