@@ -10,3 +10,15 @@ edition = "2024"
 license = "MPL-2.0"
 repository = "https://github.com/varshneydevansh/lipi"
 rust-version = "1.99"
+
+# Lints every crate inherits. Each one turns a rule of the constitution
+# into something the compiler checks.
+[workspace.lints.rust]
+unsafe_code = "forbid"            # Art. 12: unsafe lives only in the FFI crate
+missing_docs = "warn"             # Art. 7: a reader finds things by reading
+
+[workspace.lints.clippy]
+float_arithmetic = "deny"         # Art. 9: no decimals on a path to a hash
+arithmetic_side_effects = "deny"  # Art. 9: overflow is a decision, not an accident
+unwrap_used = "deny"              # Art. 11: a panic means a bug, never bad input
+undocumented_unsafe_blocks = "deny"
