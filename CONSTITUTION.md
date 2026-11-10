@@ -1,6 +1,6 @@
 # Constitution of the lipi family (Shruti, aKriti, Vinti)
 
-**Version 0.1, adopted 2026-11-11.** The canonical copy lives in the `lipi` repository. Shruti, aKriti and Vinti carry a copy with this version line.
+**Version 0.2, 2026-11-11.** The canonical copy lives in the `lipi` repository. Shruti, aKriti and Vinti carry a copy with this version line.
 
 It changes only by a decision record in `docs/decisions/` and a commit that touches nothing else (Art. 1).
 
@@ -73,7 +73,7 @@ Added 2026-11-10 and 2026-11-11 at Devansh's request. The models are George Hotz
 
 **Art. 20. Our own implementation.** Restated by Devansh on 2026-11-11.
 - **Everything we ship is our own code:** engines, runtimes, decoders, checkers, services, apps. No other project's engine or code is integrated or copied.
-- **Borrowed on purpose, and listed in the glossary:** published standards; the compiler and operating system; Unicode's data files; audited cryptography (we never write our own); and open weights as declared starting material, with licence and lineage recorded in the model's manifest.
+- **Borrowed on purpose, and listed in the glossary:** published standards; the compiler and operating system; Unicode's data files; audited cryptography (we never write our own); and, for aKriti's drafter only, open model weights as declared starting material with licence and lineage recorded in the model's manifest. Shruti uses no borrowed weights (ADR-0004).
 - **Other projects may be run in experiments** as baselines to beat and as references to check our output against. They are never shipped.
 *Reason: you cannot promise identical results, or explain every line, for code you do not control. Cryptography is the exception because a home-made cipher is a known way to fail.*
 
@@ -266,5 +266,6 @@ A 15-minute weekly close checks for stale experiments, stale drafts and an old `
 | 3 | Mozilla Public License 2.0 for code in `lipi` | `docs/decisions/0003-licence.md` |
 | 4 | An agent writes the code; Devansh explains it back and works one input by hand before it merges | §4 |
 | 5 | Commit size: about 150 hand-written lines; above 400 needs a sentence of reason | §3.2 |
+| 6 | Borrowed model weights only in aKriti's drafter; none in Shruti | `docs/decisions/0004-open-weights-only-for-akriti.md` |
 
 Still open: the two reference machines of Art. 23 (which cheap phone, which old laptop).
