@@ -5,7 +5,8 @@
 ## Where we are
 - Stage 0 (workshop) is complete on branch `stage-0-workshop`.
 - Stage 1 (shared core) is under way on branch `stage-1-core`, stacked on it.
-- Both wait for Devansh's explain-back before they merge to `main`.
+- Both wait for Devansh's explain-back before they merge to `main`. Rows are tracked in
+  `docs/course/progress.md`; none has passed yet.
 
 ## What works
 - `just check`: formatting, generated-table freshness, lints, tests, WebAssembly build.

@@ -24,6 +24,12 @@ Its output is hashed and compared across machines, so it must be identical every
 | read the history as a course | `just course` |
 | check dependencies | `just audit` |
 
+## Skills in this repository
+| Skill | Use |
+|---|---|
+| `explain-back` | the check every commit must pass before it merges; results go in `docs/course/progress.md` |
+| `socratic-tutor` | teaching a whole topic by questions (Jane Street, MIT, unchanged) |
+
 ## Where things are
 | Path | Holds |
 |---|---|
