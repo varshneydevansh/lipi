@@ -1,6 +1,8 @@
 # Constitution of the lipi family (Shruti, aKriti, Vinti)
 
-**Version 0.2, 2026-11-11.** The canonical copy lives in the `lipi` repository. Shruti, aKriti and Vinti carry a copy with this version line.
+**Version 0.3, 2026-11-17.** The canonical copy lives in the `lipi` repository. Shruti, aKriti and Vinti carry a copy with this version line.
+
+> **Motto: account for every bit.** Every binary, every byte and every detail has a reason we can state.
 
 It changes only by a decision record in `docs/decisions/` and a commit that touches nothing else (Art. 1).
 
@@ -94,6 +96,19 @@ Added 2026-11-10 and 2026-11-11 at Devansh's request. The models are George Hotz
 
 **Art. 26. Question, delete, simplify, speed up, automate, in that order.** First ask whether the requirement is right. Then remove the part or step. Only then simplify, then make it fast, then automate it.
 *Reason: Musk's five steps. The commonest waste is optimising something that should not exist. Our rule "remove a friend before optimising it" is this article applied.*
+
+### Articles 27–29: account for every bit
+
+Added 2026-11-17 by ADR-0005, from Devansh's rulings of 2026-11-16.
+
+**Art. 27. Accuracy before size.** A model is first made accurate enough for a court. Only then is it made small. Each model ships in two tiers from one runtime: an accurate tier, and a small tier for light uses where some mistakes are acceptable.
+*Reason: a wrong word in a court order costs more than memory does. A small model that mishears proves that small is possible. It is not yet a product.*
+
+**Art. 28. Bits go where measurement says.** The size of each model, and the precision of each layer in it, are chosen from a measured curve of accuracy against size. The curve is recorded with its experiment (Art. 18).
+*Reason: Art. 14 applied to models. A size set by taste wastes bits in one layer and starves another.*
+
+**Art. 29. Every shipped file is in the ledger.** One file lists each binary and each model file we ship, with its size, its peak memory, its speed on the reference machine and the reason it exists. The check fails if a shipped file is missing from the ledger or has grown past its budget.
+*Reason: the motto, made checkable by a machine (Art. 6).*
 
 ---
 
@@ -267,5 +282,6 @@ A 15-minute weekly close checks for stale experiments, stale drafts and an old `
 | 4 | An agent writes the code; Devansh explains it back and works one input by hand before it merges | §4 |
 | 5 | Commit size: about 150 hand-written lines; above 400 needs a sentence of reason | §3.2 |
 | 6 | Borrowed model weights only in aKriti's drafter; none in Shruti | `docs/decisions/0004-open-weights-only-for-akriti.md` |
+| 7 | Motto: account for every bit. Accuracy before size; two tiers; a ledger of shipped files | `docs/decisions/0005-account-for-every-bit.md` |
 
-Still open: the two reference machines of Art. 23 (which cheap phone, which old laptop).
+Still open: the two reference machines of Art. 23 (which cheap phone, which old laptop), and the reference machine for the accurate tier of Art. 27.
