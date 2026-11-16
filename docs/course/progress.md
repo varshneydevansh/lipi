@@ -24,3 +24,4 @@ IDs are the ones in the roadmap; a dash marks a commit that was not planned ther
 | – | `f0acf80` | docs: allow borrowed weights only in aKriti's drafter | pending | |
 | – | `981b474` | docs: narrow the borrowed-weights entry in the glossary | pending | |
 | – | `1762a6b` | docs: add Jane Street's Socratic tutor skill | pending | |
+| – | `e9eafdb` | docs: adopt the motto and put accuracy before size | pending | |
