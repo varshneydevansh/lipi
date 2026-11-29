@@ -73,14 +73,15 @@ Added 2026-11-10 and 2026-11-11 at Devansh's request. The models are George Hotz
 **Art. 19. A line budget.** Each core crate has a maximum line count, written in its header and checked by CI. Raising it needs a decision record. Starting budgets: `lipi-core` 2,000 lines, the integer verifier kernel 1,000.
 *Reason: tinygrad keeps a hard line limit on its core. A limit forces the simple design and keeps the code readable in one sitting.*
 
-**Art. 20. Our own implementation.** Restated by Devansh on 2026-11-11.
-- **Everything we ship is our own code:** engines, runtimes, decoders, checkers, services, apps. No other project's engine or code is integrated or copied.
-- **Borrowed on purpose, and listed in the glossary:** published standards; the compiler and operating system; Unicode's data files; audited cryptography (we never write our own); and, for aKriti's drafter only, open model weights as declared starting material with licence and lineage recorded in the model's manifest. Shruti uses no borrowed weights (ADR-0004).
-- **Other projects may be run in experiments** as baselines to beat and as references to check our output against. They are never shipped.
-*Reason: you cannot promise identical results, or explain every line, for code you do not control. Cryptography is the exception because a home-made cipher is a known way to fail.*
+**Art. 20. Our own core implementation, pragmatic boundaries.** Updated 2026-11-29.
+- **What we own and understand line by line:** our domain engines, canonical formats (`lipi-core`, `aKritiDoc`, `ShrutiTranscript`), verification/notary logic, adaptive routing, evaluation harnesses, and product UX.
+- **Permitted building blocks (declared in manifests/lockfiles):** audited cryptography; mature standard libraries/crates for commodity plumbing (HTTP/TLS, compression, Postgres drivers, UniFFI); published standards and Unicode data; Python/PyTorch training tooling; LibreOffice bindings; and **permissive open model weights** (Apache-2.0, MIT, OpenMDW-1.1) as declared starting material or teachers for **both aKriti and Shruti**, with licence, version, and hash recorded.
+- **Goal:** account for every bit where it buys product accuracy, speed, or auditability—never reinvent commodity plumbing at the expense of shipping real models.
 
-**Art. 21. Fixed covenants.** A few formats are fixed forever and written in the glossary: audio is 16 kHz mono 16-bit; verifier images are 8-bit grey at one stated resolution; scores are 32-bit integers in basis points; hashes are SHA-256.
-*Reason: TempleOS fixed its screen at 640×480 in 16 colours so that everything above it stayed simple. A covenant removes a whole class of options and bugs.*
+**Art. 21. Scoped format covenants.** Updated 2026-11-29. Fixed covenants apply strictly to their exact domain so they never cripple model quality:
+- **Deterministic hashes & scores:** SHA-256 over canonical little-endian bytes; scores in 32-bit integer basis points; dates as integer calendar arithmetic.
+- **Audio:** **24 kHz** mono PCM for Shruti TTS and full-duplex speech-to-speech (preserving high-frequency clarity and voice timbre); 16 kHz mono 16-bit permitted for low-bandwidth STT-only tiers.
+- **Images:** Full-color, dynamic multi-resolution input for aKriti VLM, stamp isolation, and 3-tier restoration/super-resolution; 8-bit greyscale applies only to lightweight pixel-syndrome hashes.
 
 **Art. 22. Replay is the regression test.** Every release replays recorded inputs through the whole pipeline and must reproduce the recorded outputs byte for byte.
 *Reason: comma tests openpilot this way. It is the system-sized form of our golden vectors, and determinism makes it free.*

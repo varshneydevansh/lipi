@@ -16,9 +16,8 @@ may start from open weights.
 - Which open weights aKriti uses is chosen by measurement when aKriti starts, and
   recorded in a decision record with licence, version and hash.
 
-## Consequences
-- Shruti's first releasable app comes after our own model exists, not before.
-- Shruti's runtime only has to run our own architecture, which makes it smaller.
-- Shruti will hear less accurately than large models at first. Its value has to come
-  from what happens after hearing.
-- aKriti's trust never rests on borrowed weights, because the checker is ours.
+## Amended 2026-11-29 (Superseded by Pragmatic Open-Weights Policy)
+
+- **Both aKriti and Shruti** may bootstrap from permissive open weights (Apache-2.0, MIT, BSD, OpenMDW-1.1) and necessary open tools/teachers, recorded with full licence, version, and hash in the model manifest.
+- **Exact open-weight backbones are chosen later by measurement** (e.g., comparing new Gemma VLMs, Qwen-VL, Chandra-style OCR/VLMs for aKriti; and Haru-4B or compact speech backbones for Shruti) behind clean, swappable engine adapters (`aKritiDoc`, `ShrutiTranscript`).
+- **Trust and differentiation stay owned by us:** deterministic verification, 7-Friend visual evidence lenses, 3-tier non-destructive restoration/super-resolution, per-word Hinglish script rendering, two-code Hindi number read-back, and Vinti's court-notary ledger.
