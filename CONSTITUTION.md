@@ -1,6 +1,6 @@
-# Constitution of the lipi family (Shruti, aKriti, Vinti)
+# Constitution of the lipi family (lipi, DOKEY, Shruti, aKriti, Vinti)
 
-**Version 0.3, 2026-11-17.** The canonical copy lives in the `lipi` repository. Shruti, aKriti and Vinti carry a copy with this version line.
+**Version 0.4, 2026-12-01.** The canonical copy lives in the `lipi` repository. Shruti, aKriti, DOKEY, and Vinti follow this version.
 
 > **Motto: account for every bit.** Every binary, every byte and every detail has a reason we can state.
 
@@ -24,7 +24,7 @@ Each article has a rule and a reason.
 **Art. 4. Names carry kind and unit.** A name has the shape `[state_]noun[_unit][_qualifier]`, with units from the glossary. Booleans start with `is`, `has`, `can` or `should`. A kind that crosses a public boundary is its own type.
 *Reason: the compiler sees `u32`. Only the name or the type can say bytes, aksharas or page number.*
 
-**Art. 5. Native style in every language.** Rust follows rustfmt, clippy and the API Guidelines. Go follows gofmt and Code Review Comments. Python follows ruff and PEP 8. C++ inside or beside LibreOffice follows LibreOffice style, prefixes included.
+**Art. 5. Native style in every language.** Rust follows rustfmt, clippy and the API Guidelines. Python (training/evals) follows ruff and PEP 8. C++ inside or beside LibreOffice follows LibreOffice style, prefixes included. Kotlin/Swift (thin mobile UI) follow their platform linters.
 *Reason: fighting a community's tools costs more than a house preference returns.*
 
 **Art. 6. Machines enforce what machines can.** Formatting, lints, tests, licences and message format are checked by `just check` and CI, with zero warnings.
@@ -36,8 +36,10 @@ Each article has a rule and a reason.
 **Art. 8. A bug is fixed when its test exists.** Tests ship in the same commit as the code. In the core, the known-answer vector is written first.
 *Reason: untested fixes return.*
 
-**Art. 9. The determinism zone.** Code whose output is hashed uses integers only, explicit widths, ordered iteration, exactly pinned dependencies and no ambient state. It passes the same golden vectors on three platforms.
-*Reason: "same bytes on every machine" is the product.*
+**Art. 9. Two-Zone Determinism Boundary.** Updated 2026-12-01.
+- **Zone 1 (Deterministic Ledger & Verification Core):** Code whose output is hashed (`lipi-core`, canonical serialization, SHA-256/Ed25519 receipts, integer calendar/scoring, court verifier kernels) uses integers only, explicit widths, ordered iteration, pinned dependencies, and no ambient state. It passes identical golden vectors on three platforms.
+- **Zone 2 (Probabilistic ML Proposals):** Neural models (aKriti VLMs, Shruti speech/duplex models, Sinkhorn/ranking heuristics) may run in floating-point on GPU/NPU/CPU. Their outputs cross into Zone 1 only after canonical quantization/normalization, carrying `model_id`, `adapter_hash`, `input_hash`, and `output_hash` inside the signed receipt.
+*Reason: "same bytes on every machine" governs verification and receipts without crippling modern neural inference.*
 
 **Art. 10. Limits and assertions.** Every loop, buffer and input has a named maximum with a unit. Functions assert their invariants.
 *Reason: unbounded input is a failure mode in a court system.*
@@ -83,8 +85,8 @@ Added 2026-11-10 and 2026-11-11 at Devansh's request. The models are George Hotz
 - **Audio:** **24 kHz** mono PCM for Shruti TTS and full-duplex speech-to-speech (preserving high-frequency clarity and voice timbre); 16 kHz mono 16-bit permitted for low-bandwidth STT-only tiers.
 - **Images:** Full-color, dynamic multi-resolution input for aKriti VLM, stamp isolation, and 3-tier restoration/super-resolution; 8-bit greyscale applies only to lightweight pixel-syndrome hashes.
 
-**Art. 22. Replay is the regression test.** Every release replays recorded inputs through the whole pipeline and must reproduce the recorded outputs byte for byte.
-*Reason: comma tests openpilot this way. It is the system-sized form of our golden vectors, and determinism makes it free.*
+**Art. 22. Replay is the regression test.** Updated 2026-12-01. Every release replays recorded Zone 1 inputs and logged Zone 2 ML proposals through the verification and ledger pipeline and must reproduce all Zone 1 outputs and receipts byte for byte. Zone 2 neural models are regression-tested against pinned benchmark scorecards and kill thresholds.
+*Reason: verification must be byte-exact across platforms without falsely demanding bit-identical GPU matmuls across hardware.*
 
 **Art. 23. The reference machine is a cheap one.** Budgets are set on an inexpensive Android phone and an old court laptop, named in the glossary. The developer's Mac is not the target.
 *Reason: compute is scarce where this will run. If it is fast there, it is fast everywhere.*
@@ -102,8 +104,8 @@ Added 2026-11-10 and 2026-11-11 at Devansh's request. The models are George Hotz
 
 Added 2026-11-17 by ADR-0005, from Devansh's rulings of 2026-11-16.
 
-**Art. 27. Accuracy before size.** A model is first made accurate enough for a court. Only then is it made small. Each model ships in two tiers from one runtime: an accurate tier, and a small tier for light uses where some mistakes are acceptable.
-*Reason: a wrong word in a court order costs more than memory does. A small model that mishears proves that small is possible. It is not yet a product.*
+**Art. 27. Accuracy before size, three compute tiers.** Updated 2026-12-01. A model is first made accurate enough for its target domain; only then is it compressed. Every model family standardizes on **three compute tiers** behind one canonical contract: **Edge / Small** (phones, LibreOffice, old laptops), **Balanced / Desktop** (local Mac/workstation, DOKEY), and **Accurate / Server** (court nodes, multi-page dossiers, heavy reasoning).
+*Reason: a wrong word in a court order costs more than memory does, and three explicit tiers eliminate ambiguity between edge, desktop, and server hardware.*
 
 **Art. 28. Bits go where measurement says.** The size of each model, and the precision of each layer in it, are chosen from a measured curve of accuracy against size. The curve is recorded with its experiment (Art. 18).
 *Reason: Art. 14 applied to models. A size set by taste wastes bits in one layer and starves another.*
@@ -115,7 +117,7 @@ Added 2026-11-17 by ADR-0005, from Devansh's rulings of 2026-11-16.
 
 ## 2. Naming
 
-### 2.1 Why not literal LibreOffice prefixes in Rust and Go
+### 2.1 Why not literal LibreOffice prefixes in Rust
 - LibreOffice's required prefixes (`r`, `p`, `x`, `a`) carry what C++ cannot show at the point of use: reference, pointer, UNO reference, value.
 - Rust's types already show that, and the Rust compiler warns on `nCount`, `rDoc` and `bDone`.
 - What no language shows is the **unit** and the **state** of a value. Those mistakes break hashes and misplace boxes.
@@ -164,25 +166,13 @@ So the rule keeps the purpose of the LibreOffice convention: the name tells you 
 | `verify_<x>` | check a proof or signature |
 | `<x>_into(&mut out)` | fill a caller's buffer; does not allocate |
 
-### 2.4 Go (Vinti)
-
-| Item | Convention | Example |
-|---|---|---|
-| Package | short, lower-case, one word; never `util` | `ledger`, `witness` |
-| Layout | `cmd/<binary>/main.go`; the rest under `internal/` | `cmd/vintid` |
-| Number | noun then unit, mixedCaps | `offsetBytes`, `pageIdx`, `feePaise`, `scoreBp` |
-| Unit type | defined type | `type PageIdx uint32` |
-| Boolean | `is`, `has`, `can` | `isSealed` |
-| Getter | the noun, no `Get` | `l.Root()` |
-| Errors | `ErrNotFound` values; wrap with `%w` | |
-
-### 2.5 Python (training only)
+### 2.4 Python (training and evals only)
 - `snake_case`, the same unit suffixes as Rust: `clip_len_ms`, `page_idx`.
 - Tensors carry a shape suffix defined in the module header: `logits_btv`, `mask_bt`.
 - Constants with units: `SAMPLE_RATE_HZ`.
 - Type hints on every public function.
 
-### 2.6 C++ and UNO code for LibreOffice
+### 2.5 C++ and UNO code for LibreOffice
 LibreOffice style, unchanged: `x` UNO reference, `p` pointer, `r` reference, `n` integer, `b` boolean, `s` string, `a` value object, `m_` members, `lcl_` file-local. Match the file being edited.
 
 The automated fetch of the LibreOffice wiki was blocked, so compare this list with the wiki's `Development/LO_Code_Style` page before treating it as exact.
@@ -277,12 +267,12 @@ A 15-minute weekly close checks for stale experiments, stale drafts and an old `
 
 | # | Decision | Record |
 |---|---|---|
-| 1 | Separate repositories: `lipi` (shared core), `shruti`, `akriti`, `vinti` | `docs/decisions/0001-repository-shape.md` |
+| 1 | Separate repositories: `lipi`, `aKriti`, `Shruti` (Open Source, Apache-2.0); `dokey`, `vinti` (Private / Proprietary). Rust everywhere for core and services. | `docs/decisions/0001-repository-shape.md` (updated 2026-12-01) |
 | 2 | Names carry kind and unit; LibreOffice C++ keeps LibreOffice prefixes | `docs/decisions/0002-naming.md` |
-| 3 | Mozilla Public License 2.0 for code in `lipi` | `docs/decisions/0003-licence.md` |
+| 3 | Apache-2.0 for open-source repositories (`lipi`, `aKriti`, `Shruti`), superseding earlier MPL-2.0 draft; proprietary for `dokey` and `vinti` | `docs/decisions/0003-licence.md` (updated 2026-12-01) |
 | 4 | An agent writes the code; Devansh explains it back and works one input by hand before it merges | §4 |
 | 5 | Commit size: about 150 hand-written lines; above 400 needs a sentence of reason | §3.2 |
-| 6 | Borrowed model weights only in aKriti's drafter; none in Shruti | `docs/decisions/0004-open-weights-only-for-akriti.md` |
-| 7 | Motto: account for every bit. Accuracy before size; two tiers; a ledger of shipped files | `docs/decisions/0005-account-for-every-bit.md` |
+| 6 | Permissive open weights (Apache-2.0, MIT, OpenMDW-1.1) permitted for both aKriti and Shruti behind canonical contracts (supersedes ADR-0004) | Art. 20 (updated 2026-11-29); `0004` marked superseded |
+| 7 | Motto: account for every bit. Accuracy before size; three compute tiers (`Edge / Small`, `Balanced / Desktop`, `Accurate / Server`); a ledger of shipped files | Art. 27–29 (`0005-account-for-every-bit.md`, updated 2026-12-01) |
 
 Still open: the two reference machines of Art. 23 (which cheap phone, which old laptop), and the reference machine for the accurate tier of Art. 27.

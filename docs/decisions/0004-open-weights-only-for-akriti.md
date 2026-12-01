@@ -1,6 +1,6 @@
-# 0004: Borrowed model weights are allowed only in aKriti's drafter
+# 0004: Borrowed model weights are allowed only in aKriti's drafter [SUPERSEDED 2026-11-29]
 
-**Date:** 2026-11-11. **Status:** accepted. Decided by Devansh. Narrows Art. 20.
+**Date:** 2026-11-11. **Status:** superseded (2026-11-29) by the Pragmatic Open-Weights Policy below and Constitution Art. 20.
 
 ## Context
 Art. 20 allowed open model weights as declared starting material for any project.
