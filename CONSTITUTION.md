@@ -1,6 +1,6 @@
 # Constitution of the lipi family (lipi, DOKEY, Shruti, aKriti, Vinti)
 
-**Version 0.4, 2026-12-01.** The canonical copy lives in the `lipi` repository. Shruti, aKriti, DOKEY, and Vinti follow this version.
+**Version 0.5, 2026-12-03.** The canonical copy lives in the `lipi` repository. Shruti, aKriti, DOKEY, and Vinti follow this version.
 
 > **Motto: account for every bit.** Every binary, every byte and every detail has a reason we can state.
 
@@ -112,6 +112,29 @@ Added 2026-11-17 by ADR-0005, from Devansh's rulings of 2026-11-16.
 
 **Art. 29. Every shipped file is in the ledger.** One file lists each binary and each model file we ship, with its size, its peak memory, its speed on the reference machine and the reason it exists. The check fails if a shipped file is missing from the ledger or has grown past its budget.
 *Reason: the motto, made checkable by a machine (Art. 6).*
+
+### Article 30: cross-project craft, stacked commits & the 12 invariants
+
+Added 2026-12-03 at Devansh's request. Applies across all five repositories (`lipi`, `aKriti`, `Shruti`, `DOKEY`, `Vinti`).
+
+**Art. 30. Stacked commits, Socratic mastery, and the 12 engineering invariants.**
+- **Stacked-commit discipline (`pstack` habit):** Break multi-step features into small, stacked, single-concept commits/PRs (each compiling and passing tests on its own, matching Art. 2) rather than monolithic diffs.
+- **Type-along & Socratic mastery (extends Art. 3 & §4):** Core logic and math blocks are typed by Devansh in the IDE with line-by-line mathematical explanations and verified via a Socratic explain-back check (`socratic-tutor`) before committing.
+- **8 Interaction & Perceived-Speed Invariants (all user-facing UIs, voice, and editors):**
+  1. **Coyote time:** Brief grace window after a user releases a press/drag/utterance so late micro-corrections still land cleanly.
+  2. **Hitstop:** Intentional micro-pause (30–60 ms) on high-stakes confirmations (seal lock, verified citation snap, irreversible commit) so state change registers unmistakably.
+  3. **Impact frame:** Crisp single-frame visual highlight on newly grounded pixels, masks, or verified spans.
+  4. **Perceived latency:** Stream first visual/text tokens and coarse results immediately rather than blocking on full-pipeline completion.
+  5. **Optimistic UI:** Reflect local selection, uploads, and safe edits immediately, reconciling cleanly if verification rejects or flags them.
+  6. **Graceful degradation:** When heavy GPU/VLM or network tiers fail or time out, fall back cleanly to fast local CPU/edge tiers with an explicit status badge rather than crashing or hanging.
+  7. **Progressive disclosure:** Show the verified answer and highlighted source first; expand masks, raw JSON receipts, math traces, and `<think>` steps on demand.
+  8. **Information scent:** Every badge, mask, region ID, and error clearly signals what clicking it will reveal.
+- **4 Formal Systems & Verification Invariants (all protocols, verifiers, and pipelines):**
+  9. **Liveness:** Every request, escalation, or notary step must eventually terminate with a verified output, a structured abstention, or a typed error—never hang indefinitely.
+  10. **Deadlock freedom:** No circular lock or wait dependencies between UI workers, inference queues, escalation routers, or `bahi`/notary peers.
+  11. **Linearizability:** State mutations in `bahi`, document revision logs, and receipt chains appear atomic and strictly ordered.
+  12. **No vacuously true checks:** Zero-item, empty-crop, empty-span, or skipped-assertion paths MUST NOT silently return `true`/`pass`. Every check asserts non-empty witness evidence or returns an explicit `abstain`/`fail` state.
+*Reason: fast-feeling products and court-grade verifiers share one root—explicit guarantees on every millisecond and every edge case.*
 
 ---
 
@@ -274,5 +297,6 @@ A 15-minute weekly close checks for stale experiments, stale drafts and an old `
 | 5 | Commit size: about 150 hand-written lines; above 400 needs a sentence of reason | §3.2 |
 | 6 | Permissive open weights (Apache-2.0, MIT, OpenMDW-1.1) permitted for both aKriti and Shruti behind canonical contracts (supersedes ADR-0004) | Art. 20 (updated 2026-11-29); `0004` marked superseded |
 | 7 | Motto: account for every bit. Accuracy before size; three compute tiers (`Edge / Small`, `Balanced / Desktop`, `Accurate / Server`); a ledger of shipped files | Art. 27–29 (`0005-account-for-every-bit.md`, updated 2026-12-01) |
+| 8 | Cross-project `pstack` stacked-commit habit, type-along + Socratic mastery workflow, and the 12 UX & formal systems invariants (banning vacuously true checks) | Art. 30 (added 2026-12-03) |
 
 Still open: the two reference machines of Art. 23 (which cheap phone, which old laptop), and the reference machine for the accurate tier of Art. 27.
