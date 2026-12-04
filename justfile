@@ -5,7 +5,7 @@ default:
     @just --list
 
 # Everything that must pass before a commit is pushed.
-check: fmt-check lint test wasm
+check: fmt-check tables-check lint test wasm
 
 # The quick subset, used by the commit hook.
 check-fast: fmt-check lint
@@ -40,3 +40,11 @@ setup:
 # Needs cargo-deny: `cargo install cargo-deny --locked`.
 audit:
     cargo deny check
+
+# Regenerate tables from the pinned Unicode data.
+tables:
+    cargo run -q -p xtask --locked -- tables
+
+# Fail if the generated tables are out of date.
+tables-check:
+    cargo run -q -p xtask --locked -- tables --check
