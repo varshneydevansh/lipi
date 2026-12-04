@@ -1,0 +1,17 @@
+<type>(<scope>): <imperative summary, at most 72 characters>
+
+Why:       The problem or question this step answers.
+What:      What changed, in plain words. Name the one new concept.
+Builds on: <short sha or chapter tag> and what that step left open.
+Verify:    The exact command, and what you should see.
+Read:      Where to start reading; spec section; further reading.
+
+Lesson: <one sentence worth remembering>
+Changelog: added | changed | fixed | removed | security | skip
+# Optional trailers:
+# Bench: <benchmark> <before> -> <after> <unit> @ <machine id>
+# Refs: ADR-0007, EXP-0012
+# Corrects: <sha>
+# Assisted-by: <tool and model>; explain-back done
+#
+# type: feat fix test refactor perf docs build ci exp data chore
