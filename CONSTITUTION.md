@@ -1,6 +1,6 @@
 # Constitution of the lipi family (lipi, DOKEY, Shruti, aKriti, Vinti)
 
-**Version 0.5, 2026-12-03.** The canonical copy lives in the `lipi` repository. Shruti, aKriti, DOKEY, and Vinti follow this version.
+**Version 0.6, 2026-12-04.** The canonical copy lives in the `lipi` repository. Shruti, aKriti, DOKEY, and Vinti follow this version.
 
 > **Motto: account for every bit.** Every binary, every byte and every detail has a reason we can state.
 
@@ -134,6 +134,16 @@ Added 2026-12-03 at Devansh's request. Applies across all five repositories (`li
   10. **Deadlock freedom:** No circular lock or wait dependencies between UI workers, inference queues, escalation routers, or `bahi`/notary peers.
   11. **Linearizability:** State mutations in `bahi`, document revision logs, and receipt chains appear atomic and strictly ordered.
   12. **No vacuously true checks:** Zero-item, empty-crop, empty-span, or skipped-assertion paths MUST NOT silently return `true`/`pass`. Every check asserts non-empty witness evidence or returns an explicit `abstain`/`fail` state.
+- **10 Core Systems Architecture Practices (applied across all five repos):**
+  1. **Explicit state machine:** Model bounded pipelines, escalation gates, and session flows as explicit finite state machines rather than ad-hoc booleans.
+  2. **Local-first:** Core engines, restoration, and verification run offline on local hardware with zero required cloud dependency.
+  3. **PII/secret redaction:** Never log party names, document text, transcripts, or signing keys (reinforcing Art. 11).
+  4. **Audit log** & 5. **Event-sourced:** Record append-only `bahi` ledger events and signed receipts so every Zone 1 output replays byte-for-byte (Art. 22).
+  6. **Versioning schemas:** Tag every canonical record and receipt with an explicit `schema_version` (and crypto `alg`/`hash` tag for post-quantum agility) so historical court records verify forever.
+  7. **Composable primitives:** Build small, pure modules (`Beer-Lambert`, `Radon`, `Akshara`, `RegionID`) that compose cleanly over typed boundaries.
+  8. **I/O bound vs compute bound:** Separate async/parallel I/O (PDF unpack, image decode, storage reads) from batched GPU/CPU compute.
+  9. **Control plane vs data plane:** Keep thin deterministic Rust orchestration, routing, and verification separate from heavy GPU/NPU model workers.
+  10. **Preemptive pluralization:** Design schemas and APIs for cardinality `N` (`pages`, `stamps`, `adapters`, `tenants`) upfront wherever refactoring `1 -> 2` later would break wire formats.
 *Reason: fast-feeling products and court-grade verifiers share one root—explicit guarantees on every millisecond and every edge case.*
 
 ---
@@ -297,6 +307,6 @@ A 15-minute weekly close checks for stale experiments, stale drafts and an old `
 | 5 | Commit size: about 150 hand-written lines; above 400 needs a sentence of reason | §3.2 |
 | 6 | Permissive open weights (Apache-2.0, MIT, OpenMDW-1.1) permitted for both aKriti and Shruti behind canonical contracts (supersedes ADR-0004) | Art. 20 (updated 2026-11-29); `0004` marked superseded |
 | 7 | Motto: account for every bit. Accuracy before size; three compute tiers (`Edge / Small`, `Balanced / Desktop`, `Accurate / Server`); a ledger of shipped files | Art. 27–29 (`0005-account-for-every-bit.md`, updated 2026-12-01) |
-| 8 | Cross-project `pstack` stacked-commit habit, type-along + Socratic mastery workflow, and the 12 UX & formal systems invariants (banning vacuously true checks) | Art. 30 (added 2026-12-03) |
+| 8 | Cross-project `pstack` stacked-commit habit, type-along + Socratic mastery workflow, 12 UX & formal invariants, and 10 core systems architecture practices | Art. 30 (updated 2026-12-04) |
 
 Still open: the two reference machines of Art. 23 (which cheap phone, which old laptop), and the reference machine for the accurate tier of Art. 27.
