@@ -75,15 +75,16 @@ Added 2026-11-10 and 2026-11-11 at Devansh's request. The models are George Hotz
 **Art. 19. A line budget.** Each core crate has a maximum line count, written in its header and checked by CI. Raising it needs a decision record. Starting budgets: `lipi-core` 2,000 lines, the integer verifier kernel 1,000.
 *Reason: tinygrad keeps a hard line limit on its core. A limit forces the simple design and keeps the code readable in one sitting.*
 
-**Art. 20. Our own core implementation, pragmatic boundaries.** Updated 2026-11-29.
+**Art. 20. Our own core implementation, pragmatic boundaries.** Updated 2026-12-06.
 - **What we own and understand line by line:** our domain engines, canonical formats (`lipi-core`, `aKritiDoc`, `ShrutiTranscript`), verification/notary logic, adaptive routing, evaluation harnesses, and product UX.
-- **Permitted building blocks (declared in manifests/lockfiles):** audited cryptography; mature standard libraries/crates for commodity plumbing (HTTP/TLS, compression, Postgres drivers, UniFFI); published standards and Unicode data; Python/PyTorch training tooling; LibreOffice bindings; and **permissive open model weights** (Apache-2.0, MIT, OpenMDW-1.1) as declared starting material or teachers for **both aKriti and Shruti**, with licence, version, and hash recorded.
+- **Permitted building blocks (minimal dependencies, declared in manifests/lockfiles):** audited cryptography; mature standard libraries/crates for commodity plumbing (HTTP/TLS, compression, Postgres drivers, UniFFI); published standards and Unicode data; Python/PyTorch training tooling; LibreOffice bindings; and **permissive open model weights only** (Apache-2.0, MIT, OpenMDW-1.1) where strictly needed for **aKriti and Shruti**—never pulling unnecessary external AI projects as runtime dependencies.
+- **Manifest & Licence Hygiene:** Every `ModelManifest` records separate `weights_licence` and `data_licence` fields plus SHA-256 hashes. **No GPL runtime dependencies** (e.g., eSpeak) are permitted inside shipped binaries.
 - **Goal:** account for every bit where it buys product accuracy, speed, or auditability—never reinvent commodity plumbing at the expense of shipping real models.
 
-**Art. 21. Scoped format covenants.** Updated 2026-11-29. Fixed covenants apply strictly to their exact domain so they never cripple model quality:
-- **Deterministic hashes & scores:** SHA-256 over canonical little-endian bytes; scores in 32-bit integer basis points; dates as integer calendar arithmetic.
-- **Audio:** **24 kHz** mono PCM for Shruti TTS and full-duplex speech-to-speech (preserving high-frequency clarity and voice timbre); 16 kHz mono 16-bit permitted for low-bandwidth STT-only tiers.
-- **Images:** Full-color, dynamic multi-resolution input for aKriti VLM, stamp isolation, and 3-tier restoration/super-resolution; 8-bit greyscale applies only to lightweight pixel-syndrome hashes.
+**Art. 21. Scoped format covenants.** Updated 2026-12-06. Fixed covenants apply strictly to their exact domain so they never cripple model quality:
+- **Deterministic hashes & scores:** SHA-256 over canonical little-endian bytes; scores in `BasisPoints(i32)`; dates as integer calendar arithmetic.
+- **Audio (48 kHz master clock):** Canonical `SampleIdx` runs on a **48 kHz master clock** so every downstream rate is an exact integer ratio (`24 kHz` bus = `÷2`, `16 kHz` ASR/Kuroko = `×2/3`, `7.5 Hz` duplex = `6,400` samples, `25 Hz` turn-taking = `1,920` samples, realigning every 800 ms).
+- **Images:** Full-color, dynamic multi-resolution input for aKriti VLM, stamp isolation, and 2-tier non-destructive restoration (generative/diffusion SR excluded from evidence); 8-bit greyscale applies only to lightweight pixel-syndrome hashes and Zone 1 checker inputs.
 
 **Art. 22. Replay is the regression test.** Updated 2026-12-01. Every release replays recorded Zone 1 inputs and logged Zone 2 ML proposals through the verification and ledger pipeline and must reproduce all Zone 1 outputs and receipts byte for byte. Zone 2 neural models are regression-tested against pinned benchmark scorecards and kill thresholds.
 *Reason: verification must be byte-exact across platforms without falsely demanding bit-identical GPU matmuls across hardware.*
@@ -117,8 +118,9 @@ Added 2026-11-17 by ADR-0005, from Devansh's rulings of 2026-11-16.
 
 Added 2026-12-03 at Devansh's request. Applies across all five repositories (`lipi`, `aKriti`, `Shruti`, `DOKEY`, `Vinti`).
 
-**Art. 30. Stacked commits, Socratic mastery, and the 12 engineering invariants.**
+**Art. 30. Stacked commits, extreme simplicity, Socratic mastery, and the 12 engineering invariants.**
 - **Stacked-commit discipline (`pstack` habit):** Break multi-step features into small, stacked, single-concept commits/PRs (each compiling and passing tests on its own, matching Art. 2) rather than monolithic diffs.
+- **Extreme simplicity, discriminated unions & AI linting (applies across all repos; reinforces `pstack` & Art. 19/26):** Question every big-picture abstraction and ruthlessly cut branches and LOC by 2–4×. Write strictly typed code using exhaustive discriminated unions (Rust `enum`s such as `Verdict::Accepted | Ask | Unread` and `Tier::Edge | Balanced | Accurate`) so illegal states cannot compile, and enforce machine-checked AI linting rules (`clippy::pedantic`, `deslop-please`, `ruff`, and `xtask` LOC/architecture gates) so neither humans nor agents introduce bloat.
 - **Type-along & Socratic mastery (extends Art. 3 & §4):** Core logic and math blocks are typed by Devansh in the IDE with line-by-line mathematical explanations and verified via a Socratic explain-back check (`socratic-tutor`) before committing.
 - **8 Interaction & Perceived-Speed Invariants (all user-facing UIs, voice, and editors):**
   1. **Coyote time:** Brief grace window after a user releases a press/drag/utterance so late micro-corrections still land cleanly.
