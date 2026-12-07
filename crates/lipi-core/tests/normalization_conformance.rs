@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MPL-2.0
+// SPDX-License-Identifier: Apache-2.0
 //! Runs Unicode's official normalisation tests against our implementation.
 //!
 //! Each data line has five columns: `source; NFC; NFD; NFKC; NFKD`.

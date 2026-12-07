@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MPL-2.0
+// SPDX-License-Identifier: Apache-2.0
 //! Unicode normalisation: one spelling in code points for each visible text.
 //!
 //! Why it exists: the same word can be stored as different code points.

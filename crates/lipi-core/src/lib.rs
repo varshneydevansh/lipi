@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MPL-2.0
+// SPDX-License-Identifier: Apache-2.0
 //! The shared core: text, numbers, integer maths, hashes and receipts.
 //!
 //! Why it exists: Shruti and aKriti need the same primitives, and neither may
